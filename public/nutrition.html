@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ernährungstipps – FitForge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="orb-bg"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-brand">💪 FitForge</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="training.html" class="nav-link">Training</a></li>
+        <li><a href="nutrition.html" class="nav-link active">Ernährung</a></li>
+        <li><button class="btn btn-sm btn-outline" id="nav-logout" onclick="logout()">Abmelden</button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <main class="page-content">
+    <div class="container">
+
+      <!-- Header -->
+      <div class="section-header animate-in">
+        <h1>Ernährungstipps</h1>
+      </div>
+
+      <!-- Search -->
+      <div class="search-wrapper animate-in">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          class="form-input"
+          placeholder="Tipps durchsuchen…"
+        >
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="filter-pills animate-in" id="filterPills">
+        <button class="pill active" data-category="">Alle</button>
+        <button class="pill" data-category="Proteinreich">Proteinreich</button>
+        <button class="pill" data-category="Low-Carb">Low-Carb</button>
+        <button class="pill" data-category="Muskelaufbau">Muskelaufbau</button>
+        <button class="pill" data-category="Ausdauer">Ausdauer</button>
+        <button class="pill" data-category="Regeneration">Regeneration</button>
+      </div>
+
+      <!-- Tips Grid -->
+      <div class="grid-3" id="tipsGrid">
+        <div class="spinner-container" style="grid-column: 1/-1;">
+          <div class="spinner"></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/nutrition.js"></script>
+</body>
+</html>

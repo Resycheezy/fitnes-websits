@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – FitForge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="orb-bg"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-brand">💪 FitForge</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+        <li><a href="training.html" class="nav-link">Training</a></li>
+        <li><a href="nutrition.html" class="nav-link">Ernährung</a></li>
+        <li><button class="btn btn-sm btn-outline" id="nav-logout" onclick="logout()">Abmelden</button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <main class="page-content">
+    <div class="container">
+
+      <!-- Welcome -->
+      <div class="mb-4 animate-in">
+        <h1>Willkommen zurück, <span class="text-gradient" id="userName">...</span>!</h1>
+        <p class="mt-1">Hier ist dein Überblick für heute.</p>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats-row">
+        <div class="glass-card stat-card animate-in">
+          <div class="stat-value" id="statPlans">0</div>
+          <div class="stat-label">Aktive Pläne</div>
+        </div>
+        <div class="glass-card stat-card animate-in">
+          <div class="stat-value" id="statExercises">0</div>
+          <div class="stat-label">Gesamte Übungen</div>
+        </div>
+        <div class="glass-card stat-card animate-in">
+          <div class="stat-value" id="statDays">0</div>
+          <div class="stat-label">Trainingstage</div>
+        </div>
+      </div>
+
+      <!-- Quick Access -->
+      <h2 class="mb-3 animate-in">Schnellzugriff</h2>
+      <div class="grid-2 mb-4">
+        <a href="training.html" class="glass-card quick-card animate-in">
+          <div class="quick-icon">🏋️</div>
+          <div class="quick-card-text">
+            <h3>Trainingsplaner</h3>
+            <p>Erstelle und verwalte deine Trainingspläne</p>
+          </div>
+        </a>
+        <a href="nutrition.html" class="glass-card quick-card animate-in">
+          <div class="quick-icon">🥗</div>
+          <div class="quick-card-text">
+            <h3>Ernährungstipps</h3>
+            <p>Entdecke passende Ernährungsempfehlungen</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Weekly Overview -->
+      <h2 class="mb-3 animate-in">Wochenübersicht</h2>
+      <div class="glass-card-static animate-in">
+        <div class="week-view" id="weekOverview">
+          <div class="spinner-container">
+            <div class="spinner"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

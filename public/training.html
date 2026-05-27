@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trainingsplaner – FitForge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="orb-bg"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-brand">💪 FitForge</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="training.html" class="nav-link active">Training</a></li>
+        <li><a href="nutrition.html" class="nav-link">Ernährung</a></li>
+        <li><button class="btn btn-sm btn-outline" id="nav-logout" onclick="logout()">Abmelden</button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <main class="page-content">
+    <div class="container">
+
+      <!-- Header -->
+      <div class="section-header animate-in">
+        <h1>Trainingsplaner</h1>
+        <button class="btn btn-primary" id="newPlanBtn">+ Neuer Plan</button>
+      </div>
+
+      <!-- Week View -->
+      <div id="weekViewContainer" class="animate-in">
+        <div class="week-view" id="weekView">
+          <div class="spinner-container" style="grid-column: 1/-1;">
+            <div class="spinner"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plan Detail View (hidden by default) -->
+      <div id="planDetailView" class="hidden animate-in">
+        <button class="back-link" id="backToWeek">← Zurück zur Wochenansicht</button>
+        <div class="glass-card-static">
+          <div class="plan-detail-header">
+            <h3 id="planDetailName">Planname</h3>
+            <button class="btn btn-accent btn-sm" id="addExerciseBtn">+ Übung hinzufügen</button>
+          </div>
+          <p class="text-muted text-small mb-3" id="planDetailDesc"></p>
+          <ul class="exercise-list" id="exerciseList">
+            <div class="spinner-container">
+              <div class="spinner"></div>
+            </div>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Plan Modal -->
+  <div class="modal-overlay" id="planModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="planModalTitle">Neuer Trainingsplan</h3>
+        <button class="modal-close" id="planModalClose">✕</button>
+      </div>
+      <form id="planForm">
+        <div class="form-group">
+          <label for="planName" class="form-label">Planname</label>
+          <input type="text" id="planName" class="form-input" placeholder="z.B. Push-Tag" required>
+        </div>
+        <div class="form-group">
+          <label for="planDay" class="form-label">Wochentag</label>
+          <select id="planDay" class="form-select" required>
+            <option value="">Tag auswählen…</option>
+            <option value="1">Montag</option>
+            <option value="2">Dienstag</option>
+            <option value="3">Mittwoch</option>
+            <option value="4">Donnerstag</option>
+            <option value="5">Freitag</option>
+            <option value="6">Samstag</option>
+            <option value="7">Sonntag</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="planDesc" class="form-label">Beschreibung (optional)</label>
+          <textarea id="planDesc" class="form-textarea" placeholder="Was ist das Ziel dieses Plans?"></textarea>
+        </div>
+        <input type="hidden" id="planId">
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="planModalCancel">Abbrechen</button>
+          <button type="submit" class="btn btn-primary" id="planSubmitBtn">Erstellen</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Exercise Modal -->
+  <div class="modal-overlay" id="exerciseModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="exerciseModalTitle">Übung hinzufügen</h3>
+        <button class="modal-close" id="exerciseModalClose">✕</button>
+      </div>
+      <form id="exerciseForm">
+        <div class="form-group">
+          <label for="exerciseName" class="form-label">Übungsname</label>
+          <input type="text" id="exerciseName" class="form-input" placeholder="z.B. Bankdrücken" required>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="exerciseSets" class="form-label">Sätze</label>
+            <input type="number" id="exerciseSets" class="form-input" placeholder="3" min="1" required>
+          </div>
+          <div class="form-group">
+            <label for="exerciseReps" class="form-label">Wiederholungen</label>
+            <input type="number" id="exerciseReps" class="form-input" placeholder="10" min="1" required>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="exerciseWeight" class="form-label">Gewicht (kg)</label>
+            <input type="number" id="exerciseWeight" class="form-input" placeholder="60" min="0" step="0.5">
+          </div>
+          <div class="form-group">
+            <label for="exercisePause" class="form-label">Pause (Sek.)</label>
+            <input type="number" id="exercisePause" class="form-input" placeholder="90" min="0">
+          </div>
+        </div>
+        <input type="hidden" id="exerciseId">
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="exerciseModalCancel">Abbrechen</button>
+          <button type="submit" class="btn btn-primary" id="exerciseSubmitBtn">Hinzufügen</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal-content" style="max-width: 400px;">
+      <div class="modal-header">
+        <h3>Löschen bestätigen</h3>
+        <button class="modal-close" id="confirmModalClose">✕</button>
+      </div>
+      <p class="confirm-text" id="confirmText">Bist du sicher, dass du dieses Element löschen möchtest?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="confirmCancel">Abbrechen</button>
+        <button type="button" class="btn btn-danger" id="confirmDelete">Löschen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/training.js"></script>
+</body>
+</html>
